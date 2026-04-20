@@ -1,22 +1,15 @@
 // components/Tweet.tsx
 import Image from 'next/image';
 import { formatDistanceToNow } from 'date-fns';
+import type { Tweet } from '@/types/tweet';
 
 interface TweetProps {
-  tweet: {
-    id: string;
-    text: string;
-    created_at: string;
-    profiles: {
-      id: string;
-      full_name: string;
-      username: string;
-      avatar_url: string | null;
-    };
-  };
+  tweet: Tweet;
+  showActions?: boolean;  // Bonus: add flexibility
+  onDelete?: (id: string) => void; // Bonus: add callbacks
 }
 
-export default function Tweet({ tweet }: TweetProps) {
+export default function Tweet({ tweet, showActions = false, onDelete }: TweetProps) {
   const { profiles, text, created_at } = tweet;
   const { full_name, username, avatar_url } = profiles;
   

@@ -1,7 +1,7 @@
 // app/page.tsx
 import { createClient } from '@/lib/supabase/server';
-import Tweet from '@/app/components/Tweet';
-import TweetForm from '@/app/components/TweetForm';
+import Tweet from '@/app/components/tweet/Tweet';
+import TweetForm from '@/app/components/tweet/TweetForm';
 
 export default async function HomePage() {
   const supabase = await createClient();
